@@ -1,0 +1,68 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.example.common.proto";
+option java_outer_classname = "UserProto";
+
+package user;
+
+service UserService {
+  rpc CreateUser (CreateUserRequest) returns (UserMessage);
+  rpc GetUser (GetUserRequest) returns (UserMessage);
+  rpc UpdateUser (UpdateUserRequest) returns (UserMessage);
+  rpc DeleteUser (DeleteUserRequest) returns (DeleteUserResponse);
+  rpc ListUsers (ListUsersRequest) returns (ListUsersResponse);
+  rpc ListUsersPaged (ListUsersPagedRequest) returns (ListUsersPagedResponse);
+  rpc SearchUsers (SearchUsersRequest) returns (ListUsersResponse);
+}
+
+message UserMessage {
+  int64 id = 1;
+  string name = 2;
+  string email = 3;
+}
+
+message CreateUserRequest {
+  string name = 1;
+  string email = 2;
+}
+
+message GetUserRequest {
+  int64 id = 1;
+}
+
+message UpdateUserRequest {
+  int64 id = 1;
+  string name = 2;
+  string email = 3;
+}
+
+message DeleteUserRequest {
+  int64 id = 1;
+}
+
+message DeleteUserResponse {
+  bool deleted = 1;
+}
+
+message ListUsersRequest {}
+
+message ListUsersResponse {
+  repeated UserMessage users = 1;
+}
+
+message ListUsersPagedRequest {
+  int32 page = 1; // zero-based page index
+  int32 size = 2; // page size
+}
+
+message ListUsersPagedResponse {
+  repeated UserMessage users = 1;
+  int32 page = 2;
+  int32 size = 3;
+  int64 totalElements = 4;
+}
+
+message SearchUsersRequest {
+  string query = 1; // matches name or email (contains, case-insensitive)
+}
